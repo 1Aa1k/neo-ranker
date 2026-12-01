@@ -1,0 +1,8 @@
+ASTEROID LIGHTCURVE DATABASE (LCDB) SUMMARY (Complete)
+GENERATED: Oct 01, 2023
+
+NUMBER    NAME                           DESIG                FAM      S CLASS      S F DIA.     S H      B  S G      G1     G2     S F ALBEDO F PERIOD        P DESC          F AMIN AMAX U  NOTES BIN SAM SurvA NEX PRI
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    433   Eros                           1898 DQ              9101     A S*         D     23.93  L 10.47     A  0.24                A   0.2         5.27                         0.06 1.4  3             Y               
+  99942   Apophis                        2004 MN4             9101     A S*         D      0.452 L 19.09     A  0.24                A   0.2        30.56                         0.3  1.14 3  T          Y               
+ 101955   Bennu                          1999 RQ36            9101     A S*         L      0.213 L 20.72     A  0.24                A   0.2         4.2968                       0.1  0.35 3             Y               

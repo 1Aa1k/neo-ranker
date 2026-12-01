@@ -1,0 +1,81 @@
+# neo-ranker scoring configuration. Every tunable lives here; see SCORING.md.
+# Component scores are each 0-1. The composite is the weighted mean of the
+# components that are KNOWN for an object (weights are renormalised over them;
+# a missing component is never replaced by a guessed value).
+
+[weights]
+reachability = 0.35
+resource     = 0.30
+mineability  = 0.20
+data_quality = 0.15
+
+[reachability]
+# NHATS minimum total delta-v (km/s, round trip incl. departure from LEO).
+# Linear: score 1 at or below dv_best, 0 at or above dv_worst.
+dv_best  = 4.0
+dv_worst = 10.0
+
+[mineability]
+# Weights of the sub-parts (renormalised over the sub-parts that are known).
+w_size      = 0.40
+w_spin      = 0.30
+w_tumbling  = 0.30
+# Diameter band (km): score 1 inside [full_lo, full_hi], linear in log10(D) down
+# to 0 at zero_lo and up to 0 at zero_hi.
+d_zero_lo = 0.01
+d_full_lo = 0.05
+d_full_hi = 1.0
+d_zero_hi = 5.0
+# Spin period (hours). Below spin_barrier_h a rubble pile sheds material
+# (LCDB spin barrier ~2.2 h); score 0.1 there. Linear up to 1.0 at spin_good_lo_h,
+# 1.0 up to spin_good_hi_h, then falls to spin_slow_floor at spin_slow_h and beyond.
+spin_barrier_h  = 2.2
+spin_good_lo_h  = 4.0
+spin_good_hi_h  = 60.0
+spin_slow_h     = 500.0
+spin_slow_floor = 0.5
+spin_fast_score = 0.1
+
+[data_quality]
+# Share of the data-quality score from each check (all-or-nothing, measured only).
+w_diameter     = 0.20   # diameter measured (not derived from H)
+w_class        = 0.20   # spectral class observed (not assumed)
+w_spin         = 0.20   # rotation period known
+w_tumble       = 0.10   # tumbling status determined from a lightcurve with U>=2-
+w_shape        = 0.10   # DAMIT shape model exists
+w_orbit        = 0.10   # orbit condition code <= occ_good
+w_albedo       = 0.10   # albedo measured
+occ_good = 2
+
+# Resource value by spectral group. Two groups have an ore case in the cited
+# source (Elvis 2014, Planet. Space Sci. 91, 20, arXiv:1312.4450, read in full):
+#   water  -> carbonaceous (C-type) asteroids; ~20 wt% water expected in ~25% of them
+#   PGMs   -> M-type (Ni-Fe) asteroids, a subset of X; ~half of IIIAB iron meteorites
+#             exceed the 1 ppm Ir (~7 ppm PGM) level comparable to the best terrestrial mines
+# Elvis prices water at ~US$5k/kg in LEO vs ~US$50k/kg for PGMs on Earth, but
+# only ~1% of NEOs are Ni-Fe vs ~9.8% C-type, so per-object, water is the more
+# likely ore: carbonaceous 1.0, metal 0.9. The rest of the values are NOT covered by
+# that paper: they are heuristic judgements and are marked as such in SCORING.md.
+# Unknown class -> no score here (the "best target" rank substitutes the prior below).
+[resource]
+carbonaceous = 1.0   # cited: water ore case
+metal        = 0.9   # cited: PGM ore case (Tholen M)
+x_ambiguous  = 0.5   # judgement: M is a subset of X, degenerate without albedo
+primitive    = 0.5   # judgement: D/P/T, organics/volatiles plausible, no cited ore case
+stony        = 0.2   # judgement: S-complex etc., no ore case in the cited source
+enstatite    = 0.2   # judgement
+basaltic     = 0.2   # judgement
+
+# Neutral priors used ONLY for the "best target" rank when a quantity is unknown.
+# They are expectations over the NEO population, not data about the object, and
+# every use is flagged in the output.
+[priors]
+# NEO taxonomic mix, Elvis 2014 sec. 4-5: C-types (9.8 +/- 3.3)% of NEOs after
+# albedo-bias correction (Stuart & Binzel 2004); ~1% Ni-Fe/PGM-rich. The remainder is
+# valued as the "stony" group.
+mix_carbonaceous = 0.098
+mix_metal        = 0.01
+# No source in hand gives a NEO-wide spin or tumbling distribution, so these are the
+# uninformative midpoint, not an estimate:
+spin     = 0.5
+tumbling = 0.5

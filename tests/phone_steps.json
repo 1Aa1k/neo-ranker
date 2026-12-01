@@ -1,0 +1,1 @@
+{"states":[{"name":"home"},{"name":"obs","do":[{"select":["#view","obs"]},{"wait":200}]},{"name":"char","do":[{"select":["#view","char"]},{"wait":200}]},{"name":"detail","do":[{"click":"#t tbody tr"},{"wait":300}]}]}
